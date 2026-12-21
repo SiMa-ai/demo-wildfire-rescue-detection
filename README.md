@@ -147,23 +147,23 @@ app is started from (the repository root).
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `models.life.path` | `models/yolo26m_w8a8_mpk.tar.gz` | People and animal detector |
+| `models.life.path` | [YOLO26m](models/yolo26m_w8a8_mpk.tar.gz) | People and animal detector |
 | `models.life.classes` | person + 10 animals | COCO classes that count as living beings |
-| `models.hazard.path` | `models/yolo26n_dfire_w8a8_mpk.tar.gz` | Fire detector |
+| `models.hazard.path` | [YOLO26n D-Fire](models/yolo26n_dfire_w8a8_mpk.tar.gz) | Fire detector |
 | `source.type` | `video_file` | `video_file` or `rtsp` |
-| `source.video_path` | `assets/samples/demo_wildfire_rescue_detection_input.mp4` | Input clip |
+| `source.video_path` | [sample clip](assets/samples/demo_wildfire_rescue_detection_input.mp4) | Input clip |
 | `source.loop` | `false` | Replay the video file when it ends |
-| `source.rtsp.url` / `.codec` / `.tcp` / `.latency_ms` | `""` / `h264` / `true` / `200` | Live stream settings |
+| `source.rtsp.url`<br>`.codec`<br>`.tcp`<br>`.latency_ms` | `""`<br>`h264`<br>`true`<br>`200` | Live stream settings |
 | `detection.life_score_threshold` | `0.20` | Minimum confidence for a person or animal |
 | `detection.hazard_score_threshold` | `0.15` | Minimum confidence for fire; lower catches smaller flames, with more false alarms |
-| `detection.nms_iou` / `max_detections` | `0.60` / `100` | NMS overlap and detections kept, both models |
+| `detection.nms_iou`<br>`max_detections` | `0.60`<br>`100` | NMS overlap and detections kept, both models |
 | `tracking.*` | see file | Track start/confirm score, IoU and centre-distance matching, missing-frame tolerance |
 | `danger.near_distance` | `0.75` | Flames within this many body heights turn a box red |
 | `danger.lookahead_s` | `3.0` | Output delay so each decision can see what follows (1 to 10 s) |
-| `output.dir` / `save_every` | `output` / `0` | Save every Nth annotated frame as `frame_*.jpg`; `0` = off |
+| `output.dir`<br>`save_every` | `output`<br>`0` | Save every Nth annotated frame as `frame_*.jpg`; `0` = off |
 | `output.insight.host` | `<insight-host-ip>` | **Must be set** |
 | `output.insight.channel` | `0` | Insight channel |
-| `output.insight.video_port` / `metadata_port` | `9000` / `9100` | UDP port bases (plus channel) |
+| `output.insight.video_port`<br>`metadata_port` | `9000`<br>`9100` | UDP port bases (plus channel) |
 | `output.insight.bitrate_kbps` | `4000` | H.264 bitrate of the output video |
 | `runtime.frames` | `0` | Frame limit; `0` = until the file ends (or forever for RTSP) |
 | `runtime.realtime` | `true` | Play files at their frame rate; `false` runs as fast as possible |
