@@ -6,7 +6,7 @@ powered by **SiMa.ai Modalix**. Every person or animal is boxed **green** when i
 
 [![Output video: firefighters in a burning forest boxed red, then boxed green after the retardant drop](docs/images/demo.webp)](docs/videos/demo_wildfire_rescue_detection_output.mp4)
 
-*Output recorded on the DevKit. [Watch the full video](docs/videos/demo_wildfire_rescue_detection_output.mp4).*
+[Watch Full Output Video here](docs/videos/demo_wildfire_rescue_detection_output.mp4)
 
 Two detectors run on every frame on the Modalix MLA: a COCO YOLO26m finds people and ten kinds of
 animal, and a YOLO26n fine-tuned on the D-Fire dataset finds fire. Distance to the flames is measured in
