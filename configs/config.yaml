@@ -1,0 +1,59 @@
+# Paths are relative to the directory the app is started from (the repository root).
+models:
+  life:                        # Finds people and animals.
+    path: models/yolo26m_w8a8_mpk.tar.gz
+    labels: models/coco_labels.txt
+    classes: [person, bird, cat, dog, horse, sheep, cow, elephant, bear, zebra, giraffe]
+  hazard:                      # Finds fire (D-Fire dataset classes: smoke, fire).
+    path: models/yolo26n_dfire_w8a8_mpk.tar.gz
+    labels: models/dfire_labels.txt
+
+source:
+  type: video_file             # video_file or rtsp.
+  video_path: assets/samples/demo_wildfire_rescue_detection_input.mp4
+  loop: false                  # Play the video file again from the start when it ends.
+  rtsp:                        # Used when type is rtsp.
+    url: ""                    # Example: rtsp://<host>:8554/<stream>.
+    codec: h264                # h264 or h265.
+    tcp: true                  # RTSP transport; set false for a UDP-only source.
+    latency_ms: 200            # RTSP receive latency in milliseconds.
+
+detection:
+  life_score_threshold: 0.20   # Minimum confidence for a person or animal.
+  hazard_score_threshold: 0.15 # Minimum confidence for fire.
+  nms_iou: 0.60                # Overlap threshold for NMS, both models.
+  max_detections: 100          # Max detections kept per frame, per model.
+
+tracking:                      # Follows each person and animal across frames.
+  high_score_threshold: 0.40   # Detections at or above this score can start or confirm a track.
+  match_iou_threshold: 0.20    # Minimum overlap to keep an identity.
+  max_center_distance: 1.5     # Center distance, in box diagonals, that still matches.
+  max_missing_frames: 15       # Frames a track survives without a detection.
+  min_confirmed_hits: 3        # Detections needed before a track is reported.
+
+danger:                        # When a person or animal is boxed red.
+  near_distance: 0.75          # Flames within this many of its body heights.
+  lookahead_s: 3.0             # Output is delayed this long so each decision can see what follows.
+
+output:
+  dir: output                  # Saved frames.
+  save_every: 0                # Save every Nth annotated frame to dir; 0 = off.
+  insight:                     # Live view.
+    host: <insight-host-ip>    # Host running the Insight receiver and viewer.
+    channel: 0                 # Insight channel index.
+    video_port: 9000           # UDP port base for the video.
+    metadata_port: 9100        # UDP port base for per-frame results.
+    bitrate_kbps: 4000         # H.264 encoder bitrate for the video.
+
+runtime:
+  frames: 0                    # Frame limit; 0 = run until the source ends (video_file) or forever (rtsp).
+  realtime: true               # Play video files at their frame rate; false runs as fast as possible.
+  profile: false               # Print per-stage timing every 100 frames.
+
+# Test harness settings only (tests/python/test_e2e.py). Normal runs ignore this section.
+testing:
+  e2e:
+    frames: 600                # Frames of the packaged clip the e2e run processes (all of it).
+    min_being_frames: 450      # Frames with at least one person or animal (498 measured).
+    min_in_fire_frames: 360    # Frames with at least one of them in fire (408 measured).
+    min_safe_frames: 75        # Frames with people or animals and none in fire (90 measured).
